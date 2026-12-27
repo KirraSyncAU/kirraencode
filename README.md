@@ -6,6 +6,10 @@ Safe multi-box x265 encoding for home labs. Plain ffmpeg scripts do the
 encoding on each machine; a small web dashboard shows every worker in one
 place. No database, no agents to install on workers, no replacing originals.
 
+## ⭐ Agent Actions (planned)
+
+Coming to KirraEncode, following KirraWatch: a visible **Agent Actions** log in the portal menu reporting every encode job in plain English with expandable technical detail. Agents will auto-create Cases and auto-close them only on verified HEVC output; failures will sit in **Action Needed** for you, with a weekly report summary. *Planned, not yet built.*
+
 ## Screenshot
 
 ![KirraEncode dashboard (demo data)](docs/screenshot-dashboard.png)
