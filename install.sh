@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KirraEncode installer for Debian/Ubuntu (CasaOS-style one-liner).
+# KirraEncode installer for Debian/Ubuntu (one-command install).
 #
 #   curl -fsSL https://raw.githubusercontent.com/KirraSyncAU/kirraencode/main/install.sh | sudo bash
 #   curl -fsSL https://raw.githubusercontent.com/KirraSyncAU/kirraencode/main/install.sh | sudo bash -s -- --with-docker

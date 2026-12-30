@@ -17,7 +17,7 @@ if ! flock -n 9; then exit 0; fi
 
 # Yield CPU to the main movie worker unless forced (test mode).
 if [ "${FORCE:-0}" != "1" ] && pgrep -x ffmpeg >/dev/null 2>&1; then
-  # Only yield to our worker's ffmpeg (Emby transcodes also use ffmpeg).
+  # Only yield to our worker's ffmpeg (other services may use ffmpeg too).
   if ps aux | grep "[m]ovieworker-hub6" >/dev/null 2>&1; then exit 0; fi
 fi
 

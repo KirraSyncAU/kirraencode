@@ -36,7 +36,7 @@ Matroska). Local temp file first, then copied to the NAS share.
 
 ## Quick install (Debian/Ubuntu)
 
-One command, CasaOS-style — installs Python, downloads KirraEncode to
+One command — installs Python, downloads KirraEncode to
 `/opt/kirraencode`, creates a systemd service and starts it:
 
 ```bash
@@ -85,7 +85,8 @@ Python 3 standard library only. Workers need `ffmpeg` with `libx265`,
   - `tvworker-other.sh` - remaining TV shows, Proxmox LXC
   - `movieworker.sh` - Movie-Database then Movies, FygoOS NAS
   - `movie-inbox.sh` - drop-folder: legally obtained movies dropped in
-    `Movie-Inbox` are compressed into `Movies-x265/<name>/` for Jellyfin,
+    `Movie-Inbox` are compressed into `Movies-x265/<name>/` for your
+    media library,
     originals moved to `Movie-Inbox/processed/`
 
 ## Docker
@@ -111,7 +112,7 @@ Or inside an existing Debian/Ubuntu container: `bash lxc/install-in-lxc.sh`.
 - [ ] Folder assignment editor with overlap checking
 - [ ] Preset editor (CRF / preset / audio bitrate)
 - [ ] Per-file progress from ffmpeg stats
-- [ ] Jellyfin library rescan trigger after inbox jobs
+- [ ] Media-library rescan trigger after inbox jobs
 - [x] Docker image and Proxmox LXC installer
 
 ## Help → About
