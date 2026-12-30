@@ -22,6 +22,7 @@ except Exception:  # noqa: BLE001
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+VERSION = "0.1.0"  # matches the KirraNAS-embedded KirraEncode
 ROOT = Path(__file__).resolve().parent
 
 DEMO_WORKERS = [
@@ -250,10 +251,25 @@ button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8p
 </style></head><body>
 <h1><img src="/icon.webp" alt="" width="44" height="44" style="vertical-align:-10px;border-radius:10px"> KirraEncode</h1>
 <div class="sub">Safe multi-box x265 encoding &middot; originals untouched &middot;
-<span id="when"></span> <button onclick="load()">Refresh</button></div>
+<span id="when"></span> <button onclick="load()">Refresh</button>
+<a href="#help" title="Help → About" style="font-size:12px">KirraEncode 0.1.0</a>
+<a href="#help">❓ Help</a></div>
 <div class="grid" id="grid">Loading&hellip;</div>
 <div class="swap" id="swap"></div>
+<div class="card" id="help" style="margin-top:22px"><h2>❓ Help</h2>
+<p>Workers encode with x265; originals are untouched and only verified output
+counts as done. Controls have no login — trusted LAN only, never port-forward.
+Stuck? Help → ⭐ About → Copy system info, then Report an issue
+(no passwords or tokens).</p>
+<h3 id="about">⭐ About KirraEncode</h3>
+<p>Version <b>0.1.0</b> · Build 0.1.0 · Open source, no limitations, no subscription.</p>
+<p>Concept, idea and project management — <b>Rasel Mahmud</b> (founder). Developers: <b>Ashi and Arizrah</b> on his team.</p><p>🌐 Repository: <a href="https://github.com/KirraSyncAU/kirraencode" target=_blank rel=noopener>github.com/KirraSyncAU/kirraencode</a> · Organisation: <a href="https://github.com/KirraSyncAU" target=_blank rel=noopener>github.com/KirraSyncAU</a><br>⬇️ <a href="https://github.com/KirraSyncAU/kirraencode/releases" target=_blank rel=noopener>Releases / updates</a> · 📜 <a href="https://github.com/KirraSyncAU/kirraencode/blob/main/CHANGELOG.md" target=_blank rel=noopener>Changelog</a> · 🐛 <a href="https://github.com/KirraSyncAU/kirraencode/issues" target=_blank rel=noopener>Report an issue</a></p>
+<p>MIT licence. Copyright contact: KirraSyncAU@gmail.com.</p>
+<p><button onclick="copySysInfo(this)">📋 Copy system info</button>
+<span>For issue reports — version + browser only, no passwords or tokens.</span></p></div>
+<footer style="text-align:center;padding:14px"><a href="#about" title="Help → About">KirraEncode 0.1.0 · KirraSyncAU</a></footer>
 <script>
+function copySysInfo(btn){const t=['App: KirraEncode','Version: '+'0.1.0','Build: '+'0.1.0','Browser: '+navigator.userAgent,'Language: '+navigator.language,'Platform: '+(navigator.platform||'')].join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(btn)btn.textContent='✓ Copied — no passwords or tokens'}).catch(()=>{const p=document.createElement('pre');p.textContent=t;if(btn)btn.after(p)})}
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fmtDur(s){ if(s==null) return ''; s=+s; const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   return h?`${h}h ${m}m`:m?`${m}m ${x}s`:`${x}s`; }

@@ -114,6 +114,10 @@ Or inside an existing Debian/Ubuntu container: `bash lxc/install-in-lxc.sh`.
 - [ ] Jellyfin library rescan trigger after inbox jobs
 - [x] Docker image and Proxmox LXC installer
 
+## Help → About
+
+In the dashboard: **❓ Help → ⭐ About** (no separate About tab) — version/build, [repository](https://github.com/KirraSyncAU/kirraencode) + [organisation](https://github.com/KirraSyncAU), [releases/updates](https://github.com/KirraSyncAU/kirraencode/releases), [changelog](https://github.com/KirraSyncAU/kirraencode/blob/main/CHANGELOG.md), [report an issue](https://github.com/KirraSyncAU/kirraencode/issues), credit (Rasel Mahmud, founder — concept, idea and project management; Ashi and Arizrah developers), MIT, KirraSyncAU@gmail.com, and Copy system info (no secrets). The small version in the header/footer opens About.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
